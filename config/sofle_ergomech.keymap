@@ -35,6 +35,12 @@
             bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
 			tap-ms = <20>;
         };
+        mousescrollhor: mousescrollhor {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&msc SCRL_LEFT>, <&msc SCRL_RIGHT>;
+			tap-ms = <20>;
+        };
     };
 
     keymap {
@@ -55,8 +61,8 @@
 &kp ESC     &kp Q     &kp W     &kp E      &kp R      &kp T    &kp Y      &kp U      &kp I         &kp O     &kp P     &kp BSPC
 &kp TAB     &kp A     &kp S     &kp D      &kp F      &kp G    &kp H      &kp J      &kp K         &kp L     &kp SEMI  &kp SQT
 &kp LSHFT   &kp Z     &kp X     &kp C      &kp V      &kp B    &kp N      &kp M      &kp COMMA     &kp DOT   &kp FSLH  &kp RSHFT
-&kp C_MUTE  &kp LGUI  &kp LALT  &kp LCTRL  &mo LOWER  &kp RET  &kp SPACE  &mo RAISE  &kp RCTRL     &kp RALT  &kp RGUI
-                                                               &kp ENTER  &kp RIGHT  &kp UP  &kp LEFT  &kp DOWN
+&kp LC(C)   &kp LGUI  &kp LALT  &kp LCTRL  &mo LOWER  &kp RET  &kp SPACE  &mo RAISE  &kp RCTRL     &kp RALT  &kp RGUI
+                                                               &kp LC(V)  &kp TAB  &kp PG_UP  &kp LS(TAB)  &kp PG_DN
             >;
 
             sensor-bindings = <&mousescroll &inc_dec_kp PG_UP PG_DN>;
@@ -79,10 +85,10 @@
 &trans     &kp EXCL   &kp AT     &kp HASH  &kp DLLR  &kp PRCNT  &kp CARET  &kp AMPS  &kp ASTRK  &kp LPAR   &kp RPAR  &kp PIPE
 &trans     &kp EQUAL  &kp MINUS  &kp PLUS  &kp LBRC  &kp RBRC   &kp LBKT   &kp RBKT  &kp SEMI   &kp COLON  &kp BSLH  &trans
 &trans     &trans     &trans     &trans    &trans    &trans     &trans     &trans    &trans     &trans     &trans
-                                                                &kp A      &kp B     &kp C      &kp D      &kp E
+                                                                &kp A      &kp LS(PG_DN)     &kp C      &kp LS(PG_UP)      &kp E
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
+            sensor-bindings = <&mousescrollhor &inc_dec_kp PG_UP PG_DN>;
         };
 
         raise_layer {
